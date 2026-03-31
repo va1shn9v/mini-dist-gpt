@@ -1,0 +1,15 @@
+resources:
+  # Current SkyPilot resource syntax uses `infra` rather than `cloud`.
+  infra: runpod
+  # Default to a single reasonably priced GPU. Swap this if you want
+  # a different RunPod SKU, e.g. RTX4090:1 or H100:1.
+  accelerators: L4:1
+  # Keep the machine up after the task finishes so you can SSH into it.
+  autostop: false
+
+# Minimal task: provision the pod, confirm the GPU is visible, then leave
+# the cluster running for interactive SSH use.
+run: |
+  echo "RunPod GPU is ready."
+  nvidia-smi || true
+  echo "Use 'ssh <cluster-name>' after launch."
